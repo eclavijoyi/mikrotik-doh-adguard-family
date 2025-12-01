@@ -44,6 +44,19 @@ add name=check-doh-server interval=15m on-event="\
     \n" \
     policy=ftp,reboot,read,write,policy,test,password,sniff,sensitive,romon
 
+# 5. Scheduler para actualización automática mensual de certificados CA
+/system scheduler
+add name=update-ca-certs interval=30d start-time=03:00:00 on-event="\
+    :log info \"[CA] Iniciando actualización de certificados CA\";\r\
+    \n:do {\r\
+    \n    /tool fetch url=\"https://curl.se/ca/cacert.pem\" dst-path=\"cacert.pem\" mode=https;\r\
+    \n    /certificate import file-name=\"cacert.pem\" passphrase=\"\";\r\
+    \n    :log info \"[CA] Certificados CA actualizados correctamente\";\r\
+    \n} on-error={\r\
+    \n    :log warning \"[CA] Error al actualizar certificados CA\";\r\
+    \n}\r\
+    \n" \
+    policy=ftp,reboot,read,write,policy,test,password,sniff,sensitive,romon
 # ================================
 # Fin del script
 # ================================
