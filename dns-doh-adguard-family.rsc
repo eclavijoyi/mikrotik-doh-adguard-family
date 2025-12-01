@@ -15,7 +15,7 @@
 set allow-remote-requests=yes \
     use-doh-server=https://dns-family.adguard-dns.com/dns-query \
     verify-doh-cert=yes \
-    servers=""
+    servers="1.1.1.1,8.8.8.8"
 
 # 4. Scheduler para verificar servidor DoH cada 15 minutos
 /system scheduler
