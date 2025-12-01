@@ -154,15 +154,4 @@ Causas comunes:
 
 ---
 
-## 📄 Licencia
 
-Este proyecto está bajo licencia **MIT**.  
-Puedes modificarlo y usarlo libremente.
-
----
-
-## 👤 Autor
-
-Configuración generada por ChatGPT para **Edward Clavijo**.  
-¿Necesitas una versión para Cloudflare Family, NextDNS o DoH-OT?  
-Pídelo y te la preparo.
